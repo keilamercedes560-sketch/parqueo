@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Crear Cuenta</h1>
+        <p class="subtitle">Regístrate para acceder al sistema de parqueo</p>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.username.label }}
+                {{ form.username(class="form-control", placeholder="Ingresa tu usuario") }}
+                {% if form.username.errors %}
+                    <div class="error">
+                        {% for error in form.username.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control", placeholder="correo@ejemplo.com") }}
+                {% if form.email.errors %}
+                    <div class="error">
+                        {% for error in form.email.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control", id="password", placeholder="Mínimo 6 caracteres") }}
+                <div class="password-strength-container">
+                    <div class="password-strength-bar">
+                        <div class="password-strength-fill" id="password-strength-fill"></div>
+                    </div>
+                    <span class="password-strength-text" id="password-strength-text"></span>
+                </div>
+                <div class="password-requirements">
+                    <p class="requirement" id="req-length">✗ Mínimo 6 caracteres</p>
+                    <p class="requirement" id="req-uppercase">✗ Una letra mayúscula</p>
+                    <p class="requirement" id="req-number">✗ Un número</p>
+                </div>
+                {% if form.password.errors %}
+                    <div class="error">
+                        {% for error in form.password.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password2.label }}
+                {{ form.password2(class="form-control", placeholder="Confirma tu contraseña") }}
+                {% if form.password2.errors %}
+                    <div class="error">
+                        {% for error in form.password2.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+        <p class="auth-link">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión aquí</a></p>
+    </div>
+</div>
+
+<style>
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.password-strength-container {
+    margin-top: 0.5rem;
+}
+
+.password-strength-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.password-strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.password-strength-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.password-requirements {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.requirement {
+    margin: 0.5rem 0;
+    font-size: 0.875rem;
+    color: #dc3545;
+    transition: color 0.3s;
+}
+
+.requirement.met {
+    color: #28a745;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+    const strengthFill = document.getElementById('password-strength-fill');
+    const strengthText = document.getElementById('password-strength-text');
+    const reqLength = document.getElementById('req-length');
+    const reqUppercase = document.getElementById('req-uppercase');
+    const reqNumber = document.getElementById('req-number');
+
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        // Verificar requisitos
+        const hasLength = password.length >= 6;
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
+        
+        // Actualizar visualización de requisitos
+        if (hasLength) {
+            strength += 33;
+            reqLength.classList.add('met');
+            reqLength.innerHTML = '✓ Mínimo 6 caracteres';
+        } else {
+            reqLength.classList.remove('met');
+            reqLength.innerHTML = '✗ Mínimo 6 caracteres';
+        }
+        
+        if (hasUppercase) {
+            strength += 33;
+            reqUppercase.classList.add('met');
+            reqUppercase.innerHTML = '✓ Una letra mayúscula';
+        } else {
+            reqUppercase.classList.remove('met');
+            reqUppercase.innerHTML = '✗ Una letra mayúscula';
+        }
+        
+        if (hasNumber) {
+            strength += 34;
+            reqNumber.classList.add('met');
+            reqNumber.innerHTML = '✓ Un número';
+        } else {
+            reqNumber.classList.remove('met');
+            reqNumber.innerHTML = '✗ Un número';
+        }
+        
+        // Actualizar barra de fortaleza
+        strengthFill.style.width = strength + '%';
+        
+        if (strength === 0) {
+            strengthFill.style.background = '#e0e0e0';
+            strengthText.textContent = '';
+        } else if (strength <= 33) {
+            strengthFill.style.background = '#dc3545';
+            strengthText.textContent = 'Débil';
+            strengthText.style.color = '#dc3545';
+        } else if (strength <= 66) {
+            strengthFill.style.background = '#ffc107';
+            strengthText.textContent = 'Media';
+            strengthText.style.color = '#ffc107';
+        } else {
+            strengthFill.style.background = '#28a745';
+            strengthText.textContent = 'Fuerte';
+            strengthText.style.color = '#28a745';
+        }
+    });
+});
+</script>
+{% endblock %}

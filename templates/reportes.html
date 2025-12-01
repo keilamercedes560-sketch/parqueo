@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <title>Reportes</title>
+</head>
+<body>
+    <nav class="navbar">
+        <table>
+            <tr>
+                <td><a href="/">Inicio</a></td>
+                <td><a href="/add">Ingresar Vehículo</a></td>
+                <td><a href="/reportes">Reportes</a></td>
+            </tr>
+        </table>
+        
+    </nav>
+
+    <div class="container">
+        <h1>Estacionamiento Smart</h1>
+
+        <h2>Reporte de Ingresos</h2>
+        <a href="/" class="btn btn-back">Volver</a>
+
+        <form action="" method="post">
+            <p><strong>Fecha de inicio</strong></p>
+            <input type="date" name="fecha_inicio" required>
+            
+            <p><strong>Fecha de fin (opcional)</strong></p>
+            <input type="date" name="fecha_fin">
+            
+            <input type="submit" value="Generar Reporte">
+        </form>
+
+        {% if reportes %}
+        <div class="report-header">
+            <h3>✔️ Reporte generado</h3>
+            <p>Período: {{ fecha_inicio }}{% if fecha_fin and fecha_fin != fecha_inicio %} a {{ fecha_fin }}{% endif %}</p>
+        </div>
+        
+        <table>
+            <tr>
+                <th>Fecha</th>
+                <th>Vehículos</th>
+                <th>Ingresos</th>
+            </tr>
+            {% for reporte in reportes %}
+            <tr>
+                <td>{{ reporte[0] }}</td>
+                <td>{{ reporte[1] }}</td>
+                <td>${{ "%.2f"|format(reporte[2] or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        {% set total_vehiculos = reportes | sum(attribute=1) %}
+        {% set total_ingresos = reportes | sum(attribute=2) %}
+        <p><strong>Total Vehículos: {{ total_vehiculos }} / Total Ingresos: ${{ "%.2f"|format(total_ingresos or 0) }}</strong></p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de Clientes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Gestión de Clientes</h1>
+</div>
+
+<div class="content-grid">
+    <div class="form-section">
+        <h2>Registrar Nuevo Cliente</h2>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.nombre.label }}
+                {{ form.nombre(class="form-control") }}
+                {% if form.nombre.errors %}
+                    <div class="error">
+                        {% for error in form.nombre.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.identificacion.label }}
+                {{ form.identificacion(class="form-control") }}
+                {% if form.identificacion.errors %}
+                    <div class="error">
+                        {% for error in form.identificacion.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+
+    <div class="table-section">
+        <h2>Lista de Clientes</h2>
+        {% if clientes %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Identificación</th>
+                    <th>Vehículos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente.id_cliente }}</td>
+                    <td>{{ cliente.nombre }}</td>
+                    <td>{{ cliente.identificacion }}</td>
+                    <td>{{ cliente.vehiculos|length }}</td>
+                    <td>
+                        <a href="{{ url_for('eliminar_cliente', id=cliente.id_cliente) }}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Estás seguro de eliminar este cliente?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No hay clientes registrados</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

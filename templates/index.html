@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Sistema de Parqueo{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Panel de Control</h1>
+    <p class="welcome">Bienvenido, {{ current_user.username }}!</p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>{{ total_clientes }}</h3>
+                <p>Clientes Registrados</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚗</div>
+            <div class="stat-info">
+                <h3>{{ total_vehiculos }}</h3>
+                <p>Vehículos Registrados</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <h3>{{ espacios_libres }}</h3>
+                <p>Espacios Libres</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚫</div>
+            <div class="stat-info">
+                <h3>{{ espacios_ocupados }}</h3>
+                <p>Espacios Ocupados</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-info">
+                <h3>{{ registros_activos }}</h3>
+                <p>Vehículos Actualmente</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Acciones Rápidas</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('registrar_entrada') }}" class="action-btn">
+                <span class="action-icon">🚪</span>
+                <span>Registrar Entrada</span>
+            </a>
+            <a href="{{ url_for('registrar_salida') }}" class="action-btn">
+                <span class="action-icon">💵</span>
+                <span>Registrar Salida</span>
+            </a>
+            <a href="{{ url_for('clientes') }}" class="action-btn">
+                <span class="action-icon">➕</span>
+                <span>Nuevo Cliente</span>
+            </a>
+            <a href="{{ url_for('vehiculos') }}" class="action-btn">
+                <span class="action-icon">🚙</span>
+                <span>Nuevo Vehículo</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Historial de Registros{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Historial de Registros de Estacionamiento</h1>
+</div>
+
+<div class="table-section-full">
+    {% if registros %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Placa</th>
+                <th>Tipo Vehículo</th>
+                <th>Espacio</th>
+                <th>Hora Ingreso</th>
+                <th>Hora Salida</th>
+                <th>Monto Pagado</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for registro in registros %}
+            <tr>
+                <td>{{ registro.id_registro }}</td>
+                <td><strong>{{ registro.placa }}</strong></td>
+                <td>{{ registro.vehiculo.tipo_vehiculo }}</td>
+                <td>Espacio #{{ registro.id_espacio }}</td>
+                <td>{{ registro.hora_ingreso.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>
+                    {% if registro.hora_salida %}
+                        {{ registro.hora_salida.strftime('%d/%m/%Y %H:%M') }}
+                    {% else %}
+                        <span class="badge badge-warning">En estacionamiento</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if registro.monto_pagado %}
+                        ${{ "%.2f"|format(registro.monto_pagado) }}
+                    {% else %}
+                        <span class="badge badge-info">Pendiente</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if registro.hora_salida %}
+                        <span class="badge badge-success">Completado</span>
+                    {% else %}
+                        <span class="badge badge-active">Activo</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">No hay registros de estacionamiento</p>
+    {% endif %}
+</div>
+{% endblock %}

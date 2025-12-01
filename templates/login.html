@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🚗</div>
+            <h1>Bienvenido</h1>
+            <p class="subtitle">Ingresa tus credenciales para acceder al sistema</p>
+        </div>
+        
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                <label for="username">
+                    <span class="label-icon">👤</span>
+                    {{ form.username.label.text }}
+                </label>
+                {{ form.username(class="form-control", placeholder="Ingresa tu usuario") }}
+                {% if form.username.errors %}
+                    <div class="error">
+                        {% for error in form.username.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <span class="label-icon">🔒</span>
+                    {{ form.password.label.text }}
+                </label>
+                {{ form.password(class="form-control", placeholder="Ingresa tu contraseña") }}
+                {% if form.password.errors %}
+                    <div class="error">
+                        {% for error in form.password.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+        
+        <div class="auth-divider">
+            <span>o</span>
+        </div>
+        
+        <p class="auth-link">¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a></p>
+        
+        <div class="info-box-login">
+            <p><strong>💡 Nota:</strong> Si es tu primera vez, primero debes registrarte para crear una cuenta.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.label-icon {
+    margin-right: 0.5rem;
+}
+
+.auth-divider {
+    text-align: center;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: #ddd;
+}
+
+.auth-divider::before {
+    left: 0;
+}
+
+.auth-divider::after {
+    right: 0;
+}
+
+.auth-divider span {
+    background: white;
+    padding: 0 1rem;
+    color: #999;
+    font-weight: 600;
+}
+
+.info-box-login {
+    background: #e7f3ff;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    border-left: 4px solid #667eea;
+}
+
+.info-box-login p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Salida{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Registrar Salida y Pago</h1>
+</div>
+
+<div class="centered-form">
+    <div class="form-card">
+        <h2>Seleccionar Vehículo Activo</h2>
+        
+        {% if registros %}
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.id_registro.label }}
+                {{ form.id_registro(class="form-control") }}
+                {% if form.id_registro.errors %}
+                    <div class="error">
+                        {% for error in form.id_registro.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary btn-large") }}
+            </div>
+        </form>
+
+        <div class="info-box">
+            <h3>Tarifas del Estacionamiento</h3>
+            <ul>
+                <li><strong>Automóvil:</strong> $5.00 primera hora, $3.00 cada hora adicional</li>
+                <li><strong>Moto:</strong> $2.00 por hora</li>
+                <li><strong>Otro:</strong> $4.00 por hora</li>
+            </ul>
+        </div>
+
+        {% else %}
+        <p class="no-data">No hay vehículos activos en el estacionamiento</p>
+        <a href="{{ url_for('registrar_entrada') }}" class="btn btn-secondary">Registrar Entrada</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
